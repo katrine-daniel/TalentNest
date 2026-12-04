@@ -157,4 +157,4 @@ Permissions are enforced by the database (RLS and triggers) in a Supabase deploy
 
 ## Contributing and license
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) and [CHANGELOG.md](CHANGELOG.md). No license is granted: © Katrine Daniel, all rights reserved.
+See [CONTRIBUTING.md](CONTRIBUTING.md) and [CHANGELOG.md](CHANGELOG.md). Released under the [MIT License](LICENSE) © 2026 Katrine Daniel.
