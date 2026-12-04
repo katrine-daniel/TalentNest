@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it } from 'vitest'
 import { addDays, today } from '@/lib/dates'
 import { buildInbox } from '@/domain/inbox'
-import { leaveBalance } from '@/domain/leave'
+import { holidaysFor, leaveBalance, workingDayList } from '@/domain/leave'
 import { answerDemo } from '@/domain/assistant'
 import { requestMetrics, defaultRange } from '@/domain/analytics'
 import { store } from '@/services/store'
@@ -112,7 +112,11 @@ describe('leave', () => {
   it('reserves pending days, blocks overlaps and updates the balance on approval', () => {
     const year = new Date().getFullYear()
     const before = leaveBalance(store.db, 'emp_008', 'lt_annual', year)!
-    const start = addDays(today(), 21)
+    // Start on a working day for this employee, so the date never lands on a weekend or public holiday.
+    const employee = store.db.employees.find((e) => e.id === 'emp_008')!
+    const schedule = store.db.schedules.find((s) => s.id === employee.scheduleId) ?? { workingDays: [1, 2, 3, 4, 5] }
+    const holidays = holidaysFor(store.db.holidays, employee.locationId)
+    const start = workingDayList(addDays(today(), 21), addDays(today(), 42), schedule, holidays)[0]!
     const l = requestLeave(account(EMPLOYEE), {
       employeeId: 'emp_008',
       leaveTypeId: 'lt_annual',
